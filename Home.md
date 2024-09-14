@@ -57,9 +57,9 @@ You will need to add the ROS 2 apt repository to your system.
 ### 2. **Install development tools**
 
 If you are going to build ROS packages or otherwise do development, you can also install the development tools:
-    ```bash
-    sudo apt update && sudo apt install ros-dev-tools
-    ```
+```bash
+sudo apt update && sudo apt install ros-dev-tools
+```
 
 ### 3. **Install ROS 2**
 
@@ -88,7 +88,7 @@ If you are going to build ROS packages or otherwise do development, you can also
 
 ### **Set Up Your Environment**
 
-1. **Source the setup files**
+1. Source the setup files
 
 **You will need to run this command on every new shell you open to have access to the ROS 2 commands, like so**:
 
@@ -98,7 +98,7 @@ source /opt/ros/jazzy/setup.bash
 
 **or**
 
-2. **Add sourcing to your shell startup script**
+2. Add sourcing to your shell startup script
 
 **If you don’t want to have to source the setup file every time you open a new shell (skipping task 1), then you can add the command to your shell startup script**:
 
