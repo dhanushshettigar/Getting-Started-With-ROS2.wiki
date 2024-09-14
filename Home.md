@@ -1,5 +1,3 @@
-![dhanush shettigar ros2 cover on ubuntu](https://raw.githubusercontent.com/dhanushshettigar/Getting-Started-With-ROS2/master/cover-image.png)
-
 # ROS 2 Installation Guide for Ubuntu
 
 Welcome to the ROS 2 Installation Guide for Ubuntu! This wiki provides a comprehensive step-by-step guide to help you install and set up ROS 2 on your Ubuntu system. Whether you're a beginner or an experienced developer, you'll find the information you need to get started with ROS 2.
@@ -92,20 +90,21 @@ If you are going to build ROS packages or otherwise do development, you can also
 
 1. **Source the setup files**
 
-You will need to run this command on every new shell you open to have access to the ROS 2 commands, like so:
+**You will need to run this command on every new shell you open to have access to the ROS 2 commands, like so**:
 
-    ```bash
-    source /opt/ros/jazzy/setup.bash
-    ```
+```bash
+source /opt/ros/jazzy/setup.bash
+```
+
 **or**
 
 2. **Add sourcing to your shell startup script**
 
-If you don’t want to have to source the setup file every time you open a new shell (skipping task 1), then you can add the command to your shell startup script:
+**If you don’t want to have to source the setup file every time you open a new shell (skipping task 1), then you can add the command to your shell startup script**:
 
-    ```bash
-    echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
-    ```
+```bash
+echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+```
 
 To undo this, locate your system’s shell startup script and remove the appended source command.
 
@@ -124,4 +123,3 @@ For more detailed troubleshooting, check the [ROS 2 documentation](https://docs.
 - [Official ROS 2 Documentation](https://docs.ros.org/en/jazzy/)
 - [ROS 2 Installation Guide](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
 - [ROS 2 Github](https://github.com/ros2)
-
