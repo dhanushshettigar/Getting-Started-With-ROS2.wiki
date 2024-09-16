@@ -3,13 +3,13 @@
 ## Table of Contents
 
 1. [Background](#background)
-2. [Create a Package](#create-a-package)
-3. [Publisher Node](#write-the-publisher-node)
-4. [Subscriber Node](#write-the-subscriber-node)
-5. [Customize Package File](#customize-package.xml)
-6. [Customize Setup File](#customize-setup.py)
-7. [Build the Package](#build-the-package)
-8. [Test the Package](#testing-the-package)
+2. [Create a Package](#1-create-a-package)
+3. [Publisher Node](#2-write-the-publisher-node)
+4. [Subscriber Node](#3-write-the-subscriber-node)
+5. [Customize Package File](#4-customize-package.xml)
+6. [Customize Setup File](#5-customize-setup.py)
+7. [Build the Package](#6-build-the-package)
+8. [Test the Package](#7-testing-the-package)
 9. [Conclusion](#conclusion)
 
 ## Background
