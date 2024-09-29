@@ -6,3 +6,4 @@
 4. #### [**Nodes**](https://github.com/dhanushshettigar/Getting-Started-With-ROS2/wiki/Nodes)
 5. #### [**Publisher and Subscriber**](https://github.com/dhanushshettigar/Getting-Started-With-ROS2/wiki/Publisher-and-Subscriber)
 6. #### [**Service and Client**](https://github.com/dhanushshettigar/Getting-Started-With-ROS2/wiki/Service-and-Client)
+7. #### [**URDF Model**](https://github.com/dhanushshettigar/Getting-Started-With-ROS2/wiki/URDF-Model)
