@@ -12,7 +12,7 @@ RViz
 6. [Step 5: Modify setup.py](#modify-setup.py)
 7. [Step 6: Create a Launch File](#create-a-launch-file)
 8. [Step 7: Build the Package](#build-the-package)
-9. [Step 8: Launch the URDF File(#launch-the-urdf-in-rviz)]
+9. [Step 8: Launch the URDF File](#launch-the-urdf-in-rviz)
 
 ## Prerequisites
 
