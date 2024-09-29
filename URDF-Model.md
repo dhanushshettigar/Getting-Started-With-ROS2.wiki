@@ -1,7 +1,7 @@
 # Creating URDF Model and Launch Files
 
 This guide explains how to create a basic URDF model and launch it in ROS2 using RViz. You'll learn how to build a ROS2 package, write a URDF file, and set up a launch file to visualize the robot in RViz.
-
+RViz
 ## Table of Contents
 
 1. [Prerequisites](#prerequisites)
@@ -12,7 +12,7 @@ This guide explains how to create a basic URDF model and launch it in ROS2 using
 6. [Step 5: Modify setup.py](#modify-setup.py)
 7. [Step 6: Create a Launch File](#create-a-launch-file)
 8. [Step 7: Build the Package](#build-the-package)
-9. [Step 8: ]
+9. [Step 8: Launch the URDF File(#launch-the-urdf-in-rviz)]
 
 ## Prerequisites
 
