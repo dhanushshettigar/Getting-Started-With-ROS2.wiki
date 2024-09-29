@@ -1,6 +1,6 @@
 
 
-1. #### [**Setting Up ROS 2**](https://github.com/dhanushshettigar/Getting-Started-With-ROS2/wiki)
+1. #### [**Setting Up ROS 2**](https://github.com/dhanushshettigar/Getting-Started-With-ROS2/wiki/Getting-Started-With-ROS2)
 2. #### [**Turtlesim Demo**](https://github.com/dhanushshettigar/Getting-Started-With-ROS2/wiki/Turtlesim)
 3. #### [**Creating Workspace**](https://github.com/dhanushshettigar/Getting-Started-With-ROS2/wiki/Workspace)
 4. #### [**Nodes**](https://github.com/dhanushshettigar/Getting-Started-With-ROS2/wiki/Nodes)
