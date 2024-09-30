@@ -64,18 +64,38 @@ if __name__ == '__main__':
 
 This simple node will log a message, "Hello, ROS 2 Node!", when executed.
 
-### 4. Build the Package
+### 4. Modify Setup.py
+
+Open `setup.py` file.
+
+```bash
+cd ..
+sudo nano setup.py
+```
+
+Add the following line within the `console_scripts` brackets of the `entry_points` field:
+
+```bash
+entry_points={
+        'console_scripts': [
+                'my_node = first_node.my_node:main',
+        ],
+},
+```
+Don’t forget to save.
+
+### 5. Build the Package
 
 Return to the root of your workspace and build the new package:
 
 ```bash
-cd ../../..
+cd ../..
 ```
 ```bash
 colcon build
 ```
 
-### 5. Source the Workspace
+### 6. Source the Workspace
 
 After building, don't forget to source the workspace again:
 
@@ -83,7 +103,7 @@ After building, don't forget to source the workspace again:
 source install/setup.bash
 ```
 
-### 6. Run the Node
+### 7. Run the Node
 
 Finally, run the node using the ros2 run command:
 
