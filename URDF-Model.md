@@ -1,279 +1,81 @@
-# Creating URDF Model and Launch Files
+# ROS TF and URDF Demo
 
-This guide explains how to create a basic URDF model and launch it in ROS2 using RViz. You'll learn how to build a ROS2 package, write a URDF file, and set up a launch file to visualize the robot in RViz.
-RViz
+This demo will walk you through installing, launching, and exploring a robot model using URDF and TF in ROS.
+
 ## Table of Contents
+- [Step 1: Install URDF Tutorial Package](#step-1-install-urdf-tutorial-package)
+- [Step 2: Navigate to URDF Tutorial Files](#step-2-navigate-to-urdf-tutorial-files)
+- [Step 3: Explore the URDF Files](#step-3-explore-the-urdf-files)
+- [Step 4: Run the Sample URDF File](#step-4-run-the-sample-urdf-file)
+- [Step 5: Rotate and Explore the Model](#step-5-rotate-and-explore-the-model)
+- [Step 6: Disable/Enable the Grid](#step-6-disableenable-the-grid)
+- [Step 7: Disable the Robot Model](#step-7-disable-the-robot-model)
+- [Step 8: Expand the TF Section](#step-8-expand-the-tf-section)
+- [Step 9: Expand Frames](#step-9-expand-frames)
+- [Step 10: Enable/Disable Frames and Explore Connections](#step-10-enabledisable-frames-and-explore-connections)
+- [Understanding TF Frames and Trees](#understanding-tf-frames-and-trees)
 
-1. [Prerequisites](#prerequisites)
-2. [Step 1: Create a ROS2 Package](#create-a-ros2-package)
-3. [Step 2: Create Directory Structure](#create-directory-structure)
-4. [Step 3: Write the URDF File](#write-the-urdf-file)
-5. [Step 4: Package XML Configuration](#package-xml-configuration)
-6. [Step 5: Modify setup.py](#modify-setup.py)
-7. [Step 6: Create a Launch File](#create-a-launch-file)
-8. [Step 7: Build the Package](#build-the-package)
-9. [Step 8: Launch the URDF File](#launch-the-urdf-in-rviz)
+---
 
-## Prerequisites
+## Step 1: Install URDF Tutorial Package
 
-Ensure the following ROS2 packages are installed before proceeding:
-
-```bash
-sudo apt-get install gedit
-sudo apt install ros-jazzy-joint-state-publisher
-sudo apt install ros-jazzy-joint-state-publisher-gui
-sudo apt install ros-jazzy-xacro
-```
-
-- **gedit:** A text editor for editing files.
-- **joint-state-publisher:** Publishes joint states for your URDF model.
-- **joint-state-publisher-gui:** Provides a GUI for modifying joint positions interactively.
-- **xacro:** A macro language for creating more flexible URDFs.
-
-## Create a ROS2 Package
-
-First, create a ROS2 package where we will store the **URDF** model, launch files, and configuration.
+The first step is to install the `urdf_tutorial` package. This package contains various example models and tools to help you learn how URDF (Unified Robot Description Format) works in ROS.
 
 ```bash
-ros2 pkg create --build-type ament_python urdf_test
+sudo apt install ros-jazzy-urdf-tutorial
 ```
 
-This creates a package named `urdf_test` using the `ament_python` build type, which is common for Python-based ROS2 packages.
-
-## Create Directory Structure
-
-Inside the new `urdf_test` package, create two directories — one for launch files and one for the URDF files.
+## Step 2: Navigate to URDF Tutorial Files
+The tutorial package is installed in the ROS installation directory. Navigate to the URDF tutorial folder where all the launch files and examples are stored:
 
 ```bash
-cd urdf_test
-mkdir launch urdf
+cd /opt/ros/jazzy/share/urdf_tutorial
 ```
 
-- **launch:** Stores the launch files to initialize the URDF model.
-- **urdf:** Stores the URDF model file.
+This folder contains several launch files that help visualize and load robot models in `RViz`.
 
-## Write the URDF File
-
-The URDF (**Unified Robot Description Format**) file describes the robot's physical structure. In this example, we create a basic robot with a cylindrical body.
-
-Navigate to the `urdf` folder and create a file named `model.urdf`:
+## Step 3: Explore the URDF Files
+URDF (Unified Robot Description Format) is an XML format used to describe a robot's structure, including joints, links, sensors, and actuators. Navigate to the folder where these files are stored:
 
 ```bash
 cd urdf
-gedit model.urdf
 ```
 
-Insert the following content into `model.urdf`:
+In this folder, you’ll find several sample .urdf and .xacro files that define the robot’s shape, size, and components.
+
+## Step 4: Run the Sample URDF File
+To display a sample robot model, use the following command. It launches a robot model from a URDF file using a ROS launch file:
 
 ```bash
-<?xml version="1.0"?>
-<robot name="Robot1">
-  <link name="base_link">
-    <visual>
-      <geometry>
-        <cylinder length="1" radius="0.4"/>
-      </geometry>
-    </visual>
-  </link>
-</robot>
+ros2 launch urdf_tutorial display.launch.py model:=/opt/ros/jazzy/share/urdf_tutorial/urdf/08-macroed.urdf.xacro
 ```
 
-This URDF file defines a robot called "Robot1" with a single link (`base_link)` that has a visual geometry in the shape of a cylinder (length: 1m, radius: 0.4m).
+This command opens a robot model in `RViz`, a 3D visualization tool for ROS. The model will appear as a 3D rendering in RViz, which you can interact with.
 
-## Package XML Configuration
+## Step 5: Rotate and Explore the Model
+Once the robot model appears in RViz, you can rotate and zoom in/out using the mouse. You can also use the Display Palette on the left-hand side to change the view and interaction settings.
 
-Now, we need to ensure that the package's `package.xml` file includes the necessary dependencies for publishing and visualizing the URDF model.
+![ROS2 Rviz](https://raw.githubusercontent.com/dhanushshettigar/Getting-Started-With-ROS2/refs/heads/master/media/URDF1.png)
 
-Open the `package.xml` file:
+## Step 6: Disable/Enable the Grid
+In RViz, a grid is displayed by default to provide reference for the ground plane. You can toggle the grid on or off by clicking the checkbox next to "Grid" in the Display Palette. This is useful for focusing only on the robot model.
 
-```bash
-cd ..
-gedit package.xml
-```
+![ROS2 Grid Rviz](https://raw.githubusercontent.com/dhanushshettigar/Getting-Started-With-ROS2/refs/heads/master/media/URDF2.png)
 
-Replace the content with the following:
+## Step 7: Disable the Robot Model
+You can also hide the robot model by unchecking "RobotModel" in the Display Palette. This allows you to focus on the TF tree (which shows the coordinate frames used for tracking the robot’s different parts).
 
-```bash
-<package format="3">
-  <name>urdf_test</name>
-  <version>0.0.0</version>
-  <description>Simple URDF example package</description>
-  <maintainer email="dhanushshettigar90@gmail.com">dhanush</maintainer>
-  <license>TODO: License declaration</license>
+## Step 8: Expand the TF Section
+TF (Transform) frames represent the relative positions and orientations of the robot’s components. Expand the TF section in RViz to reveal the transform frames linked to the robot model.
 
-  <exec_depend>joint_state_publisher</exec_depend>
-  <exec_depend>robot_state_publisher</exec_depend>
-  <exec_depend>rviz2</exec_depend>
+## Step 10: Enable/Disable Frames and Explore Connections
+You can toggle individual frames on or off to see how they are connected. For example, you can hide or display the "base_link" or "joint" frames to understand how different parts of the robot relate to each other. Each frame has a parent-child relationship, forming a "tree" of transformations (the TF tree).
 
-  <export>
-    <build_type>ament_python</build_type>
-  </export>
-</package>
+![ROS2 Rviz TF](https://raw.githubusercontent.com/dhanushshettigar/Getting-Started-With-ROS2/refs/heads/master/media/URDF3.png)
 
-```
+## Understanding TF Frames and Trees
 
-- **joint_state_publisher:** Publishes the state of joints in your URDF.
-- **robot_state_publisher:** Publishes the transforms (TFs) of the robot to describe its configuration.
-- **rviz2:** A visualization tool for ROS2.
+- **TF Frames**: A frame represents a coordinate system attached to a specific part of the robot, such as the base, wheels, or sensors.
+- **TF Tree**: The tree shows the hierarchy and relationships between frames. It starts from a root (often the "base_link") and branches out to other parts of the robot (joints, sensors, etc.). The tree structure allows the robot to keep track of its own movement and the positions of all its components.
 
-## Modify setup.py
-
-To ensure the package installs correctly with URDF and launch files, modify the setup.py file.
-
-Open `setup.py`:
-
-```bash
-gedit setup.py
-```
-
-Replace the content with:
-
-```bash
-from setuptools import find_packages, setup
-import os
-from glob import glob
-
-package_name = 'urdf_test'
-
-setup(
-    name=package_name,
-    version='0.0.0',
-    packages=find_packages(exclude=['test']),
-    data_files=[
-        # Install launch files
-        (os.path.join('share', package_name, 'launch'), glob('launch/*.py')),
-        # Install URDF files
-        (os.path.join('share', package_name, 'urdf'), glob('urdf/*.urdf')),
-        # Install package.xml
-        (os.path.join('share', package_name), ['package.xml']),
-    ],
-    install_requires=['setuptools'],
-    zip_safe=True,
-    maintainer='dhanush',
-    maintainer_email='dhanushshettigar90@gmail.com',
-    description='Simple URDF example package',
-    license='TODO: License declaration',
-    tests_require=['pytest'],
-    entry_points={
-        'console_scripts': [],
-    },
-)
-
-```
-
-This file defines how the package will be installed, including:
-
-- Launch files in the `launch` folder.
-- URDF files in the `urdf` folder.
-- The package metadata, such as `package.xml`.
-
-## Create a Launch File
-
-To visualize the robot in **RViz**, create a `launch` file. This file will load the `URDF`, start the necessary `publishers`, and open `RViz`.
-
-Navigate to the launch folder and create a file named `display.launch.py`:
-
-```bash
-cd launch
-gedit display.launch.py
-```
-Add the following content:
-
-```bash
-import launch
-from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
-from launch.conditions import IfCondition, UnlessCondition
-from launch.substitutions import LaunchConfiguration
-import launch_ros.actions
-import os
-
-
-def generate_launch_description():
-    pkgPath = launch_ros.substitutions.FindPackageShare(package='urdf_test').find('urdf_test')
-    urdfModelPath = os.path.join(pkgPath, 'urdf/model.urdf')
-    
-    with open(urdfModelPath, 'r') as infp:
-        robot_desc = infp.read()
-    
-    params = {'robot_description': robot_desc}
-    
-    robot_state_publisher_node = launch_ros.actions.Node(
-        package='robot_state_publisher',
-        executable='robot_state_publisher',
-        output='screen',
-        parameters=[params]
-    )
-    
-    joint_state_publisher_node = launch_ros.actions.Node(
-        package='joint_state_publisher',
-        executable='joint_state_publisher',
-        name='joint_state_publisher',
-        parameters=[params],
-        condition=launch.conditions.UnlessCondition(LaunchConfiguration('gui'))
-    )
-    
-    joint_state_publisher_gui_node = launch_ros.actions.Node(
-        package='joint_state_publisher_gui',
-        executable='joint_state_publisher_gui',
-        name='joint_state_publisher_gui',
-        condition=launch.conditions.IfCondition(LaunchConfiguration('gui'))
-    )
-    
-    rviz_node = launch_ros.actions.Node(
-        package='rviz2',
-        executable='rviz2',
-        name='rviz2',
-        output='screen'
-    )
-
-    return launch.LaunchDescription([
-        DeclareLaunchArgument(name='gui', default_value='True', description='Flag to enable joint_state_publisher_gui'),
-        DeclareLaunchArgument(name='model', default_value=urdfModelPath, description='Path to the URDF model file'),
-        robot_state_publisher_node,
-        joint_state_publisher_node,
-        joint_state_publisher_gui_node,
-        rviz_node
-    ])
-
-```
-
-This launch file performs the following:
-
-- Loads the `URDF` model from the `urdf/model.urdf` file.
-- Starts the `robot_state_publisher` to publish robot transforms.
-- Starts the `joint_state_publisher` and its GUI if needed.
-- Launches `RViz2 `for visualizing the robot.
-
-
-## Build the Package
-
-Once the files are ready, navigate to the root of your workspace and build the package:
-
-```bash
-cd ../..
-colcon build --packages-select urdf_test
-```
-`colcon build` compiles and installs your package into the workspace, making it ready for use.
-
-## Launch the URDF in RViz
-
-To visualize the robot in **RViz**, launch the URDF model using the command below:
-
-```bash
-source install/setup.bash
-```
-Run launch command
-
-```bash
-ros2 launch urdf_test display.launch.py
-```
-
-This command launches the `display.launch.py` file, opening RViz and visualizing the URDF model.
-
-Once everything is set up correctly and launched in RViz, you should have an image like the one below:
-
-![URDF Demo Model](https://raw.githubusercontent.com/dhanushshettigar/Getting-Started-With-ROS2/refs/heads/master/Screenshot%20from%202024-09-29%2019-41-53.png)
-
-This confirms that your URDF model is correctly visualized in RViz. If you encounter any issues or errors, make sure to revisit each step to ensure all files are configured properly.
-
+![ROS2 Rviz TF2](https://raw.githubusercontent.com/dhanushshettigar/Getting-Started-With-ROS2/refs/heads/master/media/URDF4.png)
