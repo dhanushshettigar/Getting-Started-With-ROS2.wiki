@@ -40,7 +40,7 @@ code my_robot.urdf
 ### Step 3: Write a Basic URDF
 Add the following XML to your my_robot.urdf file to define a simple robot with one box-shaped link.
 
-```bash
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <robot name="my_robot">
    <link name="base_link">
@@ -66,7 +66,7 @@ Change the box size, save the file, and rerun the command to see changes.
 ## Adding Color to Your Robot
 You can add color to the robot by defining a material and applying it to the link. Update your URDF as follows:
 
-```bash
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <robot name="my_robot">
    <material name="green">
@@ -92,7 +92,7 @@ To create more complex robots, you need to connect links using joints. Here’s 
 
 When defining multiple links without a joint, you will encounter an error. Try running the following URDF without a joint and check the screenshot of the error:
 
-```bash
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <robot name="my_robot">
    <link name="base_link">
@@ -117,7 +117,7 @@ When defining multiple links without a joint, you will encounter an error. Try r
 ## Adding Joints to the Robot
 Now let’s add joints between the links to avoid the error:
 
-```bash
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <robot name="my_robot">
    <material name="green">
@@ -191,7 +191,7 @@ In URDF, joints define how different links of a robot are connected and can move
 ## Creating a Revolute Joint
 Let’s modify the joint type to a revolute joint to allow rotation between the links:
 
-```bash
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <robot name="my_robot">
    <material name="green">
@@ -238,7 +238,7 @@ You can change the axis attribute to rotate around different axes (e.g., x or y)
 ## Creating a Prismatic Joint
 A prismatic joint allows linear movement (sliding). Modify the joint as follows:
 
-```bash
+```xml
 <joint name="base_second_joint" type="prismatic">
    <parent link="base_link"/>
    <child link="second_link"/>
