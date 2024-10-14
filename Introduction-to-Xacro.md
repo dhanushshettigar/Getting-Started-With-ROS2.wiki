@@ -50,7 +50,7 @@ colcon build --symlink-install
 
 ---
 
-### Creating Variables in Xacro
+## Creating Variables in Xacro
 Define and reuse variables:
 
 ```xml
@@ -79,7 +79,7 @@ Define and reuse variables:
 
 ---
 
-### Creating Functions in Xacro
+## Creating Functions in Xacro
 Use macros to define reusable components:
 
 ```xml
@@ -111,9 +111,9 @@ Use macros to define reusable components:
 <xacro:wheel_link prefix="right"/>
 <xacro:wheel_link prefix="left"/>
 
-```
+---
 
-### Including a Xacro File in Another
+## Including a Xacro File in Another
 **Step 1**: Create common_properties.xacro
 ```xml
 <?xml version="1.0"?>
