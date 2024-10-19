@@ -21,7 +21,7 @@ Launch files are essential in ROS2 for managing the startup of multiple nodes an
 ---
 
 ## Step 1: Move Inside ROS2 Workspace and Create a Package
-Navigate to your ROS2 workspace's `src` folder and run the following command to create a new package named `first_node` using the `ament_python` build type:
+Navigate to your ROS2 workspace's `src` folder and run the following command to create a new package named `my_robot_description` using the `ament_python` build type:
 
 ```bash
 ros2 pkg create my_robot_description --build-type ament_python
@@ -64,7 +64,7 @@ mkdir launch
 Launch files are crucial for managing multiple nodes and configurations when starting your robot system.
 
 ## Step 6: Create the Launch File
-Inside the `launch` folder, create a new file named `**display.launch.py**` and paste the following code:
+Inside the `launch` folder, create a new file named `display.launch.py` and paste the following code:
 
 ```python
 from launch import LaunchDescription
