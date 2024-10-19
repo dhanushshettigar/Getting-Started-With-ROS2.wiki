@@ -110,7 +110,7 @@ Use macros to define reusable components:
 
 <xacro:wheel_link prefix="right"/>
 <xacro:wheel_link prefix="left"/>
-
+```
 ---
 
 ## Including a Xacro File in Another
