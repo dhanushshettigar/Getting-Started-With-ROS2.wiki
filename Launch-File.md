@@ -24,7 +24,7 @@ Launch files are essential in ROS2 for managing the startup of multiple nodes an
 Navigate to your ROS2 workspace's `src` folder and run the following command to create a new package named `first_node` using the `ament_python` build type:
 
 ```bash
-ros2 pkg create my robot_description --build-type ament_python
+ros2 pkg create my_robot_description --build-type ament_python
 ```
 This command sets up a new ROS2 package with the necessary directory structure and files for a Python-based package.
 
