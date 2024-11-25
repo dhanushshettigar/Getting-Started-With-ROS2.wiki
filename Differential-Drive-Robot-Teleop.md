@@ -661,7 +661,7 @@ source install/setup.bash
 To launch the custom world with your differential drive robot, use:
 
 ```bash
-ros2 launch diff_robot_custom_world diff_drive.launch.py
+export QT_QPA_PLATFORM=xcb && ros2 launch diff_robot_custom_world diff_drive.launch.py
 ```
 
 ## 11. Teleoperate the Robot
