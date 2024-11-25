@@ -669,4 +669,5 @@ export QT_QPA_PLATFORM=xcb && ros2 launch diff_robot_custom_world diff_drive.lau
 To teleoperate your robot using a UI (User Interface) in Gazebo, you can use various tools such as Ignition's built-in Teleoperation GUI, or you can implement a custom user interface using ROS 2 and the Ignition GUI plugin.
 
 ![ROS2 Gazebo Teleop](https://raw.githubusercontent.com/dhanushshettigar/Getting-Started-With-ROS2/refs/heads/master/media/teleop.gif)
+![ROS2 Gazebo Teleop Video](https://raw.githubusercontent.com/dhanushshettigar/Getting-Started-With-ROS2/refs/heads/master/media/teleop2.gif)
 
