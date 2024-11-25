@@ -6,12 +6,12 @@
 3. [Vehicle Model Creation](#3-vehicle-model-creation)
 4. [World SDF File Configuration](#4-world-sdf-file-configuration)
 5. [Launch File Creation](#5-launch-file-creation)
-6. [Modifying the Setup File](#6-modifying-the-setup-file)
-7. [Package Dependencies and Installation](#7-package-dependencies-and-installation)
-8. [Building and Sourcing the Package](#8-building-and-sourcing-the-package)
-9. [Launching the Package](#9-launching-the-package)
-10. [Teleoperation for Robot Control](#10-teleoperation-for-robot-control)
-
+6. [Modifying the Setup File](#6-modifying-the-package-file)
+7. [Modifying the Package File](#7-modifying-the-setup-file)
+8. [Package Dependencies and Installation](#7-package-dependencies-and-installation)
+9. [Building and Sourcing the Package](#8-building-and-sourcing-the-package)
+10.[Launching the Package](#10-launching-the-package)
+11.[Teleoperate the Robot](#11-teleoperate-the-robot)
 ---
 
 ## 1. Package Overview
@@ -368,35 +368,6 @@ Inside the `worlds` directory, create a file named `my_world.sdf` and add your w
       </link>
     </model>
 
-    <model name="vehicle">
-      <self_collide>true</self_collide>
-      <pose>0 0 0.294363 0 0 0</pose>
-      <include merge="true">
-        <uri>file:///<Your Workspace Location>/install/diff_robot_custom_world/share/diff_robot_custom_world/models/vehicle</uri>
-      </include>      
-
-      <plugin
-        filename="gz-sim-joint-state-publisher-system"
-        name="gz::sim::systems::JointStatePublisher">
-      </plugin>
-
-      <plugin
-        filename="gz-sim-pose-publisher-system"
-        name="gz::sim::systems::PosePublisher">
-        <publish_link_pose>true</publish_link_pose>
-        <use_pose_vector_msg>true</use_pose_vector_msg>
-        <static_publisher>true</static_publisher>
-        <static_update_frequency>1</static_update_frequency>
-      </plugin>
-
-      <plugin
-        filename="gz-sim-odometry-publisher-system"
-        name="gz::sim::systems::OdometryPublisher">
-        <odom_frame>vehicle/odom</odom_frame>
-        <robot_base_frame>vehicle</robot_base_frame>
-      </plugin>
-    </model>
-
     <include>
       <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Reflective table</uri>
       <name>Reflective table</name>
@@ -459,6 +430,41 @@ The following plugins are used to enhance the functionality of the simulation in
 
 ---
 
+
+### 2. Include the Vehicle Model in the World File:
+Modify the `world` file to include the `vehicle` model:
+
+```xml
+    <model name="vehicle">
+      <self_collide>true</self_collide>
+      <pose>0 0 0.294363 0 0 0</pose>
+      <include merge="true">
+        <uri>file:///<ROS2 Workspace Location>/install/diff_robot_custom_world/share/diff_robot_custom_world/models/vehicle</uri>
+      </include>      
+
+      <plugin
+        filename="gz-sim-joint-state-publisher-system"
+        name="gz::sim::systems::JointStatePublisher">
+      </plugin>
+
+      <plugin
+        filename="gz-sim-pose-publisher-system"
+        name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>true</publish_link_pose>
+        <use_pose_vector_msg>true</use_pose_vector_msg>
+        <static_publisher>true</static_publisher>
+        <static_update_frequency>1</static_update_frequency>
+      </plugin>
+
+      <plugin
+        filename="gz-sim-odometry-publisher-system"
+        name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>vehicle/odom</odom_frame>
+        <robot_base_frame>vehicle</robot_base_frame>
+      </plugin>
+    </model>
+```
+
 ### Explanation of the Model Configuration in SDF
 
 This SDF (Simulation Description Format) configuration defines a **vehicle model** with several plugins to handle joint states, pose publishing, and odometry in the simulation.
@@ -494,51 +500,7 @@ This SDF (Simulation Description Format) configuration defines a **vehicle model
     - **`<robot_base_frame>vehicle</robot_base_frame>`**: Specifies the base frame of the robot, which is `vehicle` in this configuration.
 
 ---
-
-### Summary
-
-This configuration defines a vehicle model and includes several important plugins:
-- **JointStatePublisher**: Publishes joint states.
-- **PosePublisher**: Publishes the vehicle's pose (position and orientation).
-- **OdometryPublisher**: Publishes odometry data for the vehicle.
 These plugins help with robot control, tracking, and state publishing, which are essential for interaction with ROS and other simulation systems.
-
-
-### 2. Include the Vehicle Model in the World File:
-Modify the `world` file to include the `vehicle` model:
-
-```xml
-    <model name="vehicle">
-      <self_collide>true</self_collide>
-      <pose>0 0 0 0 0 0</pose>
-      <include merge="true">
-        <uri>file:///<path_to_ros2_workspace>/install/diff_robot_custom_world/share/diff_robot_custom_world/models/vehicle
-</uri>
-      </include>
-
-      <plugin
-        filename="gz-sim-joint-state-publisher-system"
-        name="gz::sim::systems::JointStatePublisher">
-      </plugin>
-
-      <plugin
-        filename="gz-sim-pose-publisher-system"
-        name="gz::sim::systems::PosePublisher">
-        <publish_link_pose>true</publish_link_pose>
-        <use_pose_vector_msg>true</use_pose_vector_msg>
-        <static_publisher>true</static_publisher>
-        <static_update_frequency>1</static_update_frequency>
-      </plugin>
-
-      <plugin
-        filename="gz-sim-odometry-publisher-system"
-        name="gz::sim::systems::OdometryPublisher">
-        <odom_frame>vehicle/odom</odom_frame>
-        <robot_base_frame>vehicle</robot_base_frame>
-      </plugin>
-
-    </model>
-```
 
 ## 5. Launch File Creation
 
@@ -546,58 +508,99 @@ Inside the `launch` directory, create a Python launch file `diff_drive.launch.py
 
 ```python
 import os
+
 from ament_index_python.packages import get_package_share_directory
+
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.actions import IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
+
 from launch_ros.actions import Node
 
 
 def generate_launch_description():
 
-   pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')
-   pkg_diff_robot_custom_world = get_package_share_directory('diff_robot_custom_world')
+    pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')
+    pkg_diff_robot_custom_world = get_package_share_directory('diff_robot_custom_world')
 
-   world_file = os.path.join(pkg_diff_robot_custom_world, 'worlds', 'my_world.sdf')
+    world_file = os.path.join(pkg_diff_robot_custom_world, 'worlds', 'my_world.sdf')
 
-   gz_sim = IncludeLaunchDescription(
-       PythonLaunchDescriptionSource(
-           os.path.join(pkg_ros_gz_sim, 'launch', 'gz_sim.launch.py')),
-       launch_arguments={
-           'gz_args': '-r ' + world_file
-       }.items(),
-   )
+    gz_sim = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(pkg_ros_gz_sim, 'launch', 'gz_sim.launch.py')),
+        launch_arguments={
+            'gz_args': '-r ' + world_file
+        }.items(),
+    )
 
-   rviz_node = Node(
-       package='rviz2',
-       executable='rviz2',
-       output='screen',
-   )
+    rviz_node = Node(
+        package='rviz2',
+        executable='rviz2',
+        output='screen',
+    )
 
-   bridge = Node(
-       package='ros_gz_bridge',
-       executable='parameter_bridge',
-       arguments=[
-           '/model/vehicle/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist',
-           '/model/vehicle/odometry@nav_msgs/msg/Odometry@gz.msgs.Odometry',
-       ],
-       parameters=[{
-           'qos_overrides./model/vehicle.subscriber.reliability': 'reliable',
-       }],
-       output='screen'
-   )
+    bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=[
+            '/model/vehicle/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist',
+            '/model/vehicle/odometry@nav_msgs/msg/Odometry@gz.msgs.Odometry',
+        ],
+        parameters=[{
+            'qos_overrides./model/vehicle.subscriber.reliability': 'reliable',
+        }],
+        output='screen'
+    )
 
-
-   return LaunchDescription([
-       gz_sim, 
-       DeclareLaunchArgument('rviz', default_value='true', description='Open RViz.'),
-       bridge, 
-       rviz_node 
-   ])
+    return LaunchDescription([
+        gz_sim,
+        DeclareLaunchArgument('rviz', default_value='true', description='Open RViz.'),
+        bridge, 
+        rviz_node
+    ])
 ```
+## **ROS 2-Gazebo Bridge**
+
+The bridge node establishes communication between ROS 2 and Gazebo by mapping topics between the two systems. Here's the detailed breakdown:
+
+```python
+bridge = Node(
+    package='ros_gz_bridge',
+    executable='parameter_bridge',
+    arguments=[
+        '/model/vehicle/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist',
+        '/model/vehicle/odometry@nav_msgs/msg/Odometry@gz.msgs.Odometry',
+    ],
+    parameters=[{
+        'qos_overrides./model/vehicle.subscriber.reliability': 'reliable',
+    }],
+    output='screen'
+)
+```
+### Explanation
+1.**Package**: ros_gz_bridge provides the capability to map and translate messages between ROS 2 and Gazebo.
+2.**Executable**: parameter_bridge handles the topic translation.
+
+### Arguments
+1.`/model/vehicle/cmd_vel`:
+- Translates ROS 2 topic `/model/vehicle/cmd_vel` of type `geometry_msgs/msg/Twist` to the Gazebo topic `gz.msgs.Twist`.
+- This allows sending velocity commands from ROS 2 to a Gazebo model.
+2.`/model/vehicle/odometry`:
+- Translates the Gazebo topic `gz.msgs.Odometry` to the ROS 2 topic `/model/vehicle/odometry` of type `nav_msgs/msg/Odometry`.
+- This enables receiving odometry data from Gazebo in ROS 2.
+
+### Parameters
+- `qos_overrides./model/vehicle.subscriber.reliability: reliable`:
+   - Overrides the Quality of Service (QoS) settings for the topic `/model/vehicle` to ensure reliable delivery of messages.
+
+### Output
+
+- `output='screen'`: Logs messages and errors from the bridge node to the console for debugging.
+
+This bridge is essential for seamless communication between the simulation environment (Gazebo) and ROS 2, enabling the use of ROS 2 tools and nodes with a Gazebo simulation.
 
 ## 6. Modifying the Setup File
 
@@ -616,7 +619,19 @@ data_files=[
 ],
 ```
 
-## 7. Package Dependencies and Installation
+## 7. Modifying the Package File
+
+Modify your `package.xml` to include the dependencies 
+
+```xml
+<exec_depend>robot_state_publisher</exec_depend>
+<exec_depend>ros_gz_bridge</exec_depend>
+<exec_depend>ros_gz_sim</exec_depend>
+<exec_depend>rviz2</exec_depend>
+<exec_depend>xacro</exec_depend>
+```
+
+## 8. Package Dependencies and Installation
 
 Ensure that you install the necessary dependencies before building the package:
 
@@ -626,12 +641,12 @@ sudo apt install ros-jazzy-ros-gz-sim
 sudo apt install ros-jazzy-ros-gz-bridge
 ```
 
-## 8. Building and Sourcing the Package
+## 9. Building and Sourcing the Package
 ### 1. Build the Package:
 Build the ROS 2 package with the following command:
 
 ```bash
-colcon build --packages-select diff_robot_custom_world
+cd ../.. && colcon build --packages-select diff_robot_custom_world
 ```
 
 ### 2. Source the Package:
@@ -641,7 +656,7 @@ Source the package to make it available for use:
 source install/setup.bash
 ```
 
-## 9. Launching the Package
+## 10. Launching the Package
 
 To launch the custom world with your differential drive robot, use:
 
@@ -649,6 +664,7 @@ To launch the custom world with your differential drive robot, use:
 ros2 launch diff_robot_custom_world diff_drive.launch.py
 ```
 
-## 10. Teleoperation for Robot Control
+## 11. Teleoperate the Robot
 
-**Use teleop_twist_keyboard to Control the Robot:**
+To teleoperate your robot using a UI (User Interface) in Gazebo, you can use various tools such as Ignition's built-in Teleoperation GUI, or you can implement a custom user interface using ROS 2 and the Ignition GUI plugin.
+
