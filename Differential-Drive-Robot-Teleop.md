@@ -10,8 +10,8 @@
 7. [Modifying the Package File](#7-modifying-the-setup-file)
 8. [Package Dependencies and Installation](#7-package-dependencies-and-installation)
 9. [Building and Sourcing the Package](#8-building-and-sourcing-the-package)
-10.[Launching the Package](#10-launching-the-package)
-11.[Teleoperate the Robot](#11-teleoperate-the-robot)
+10. [Launching the Package](#10-launching-the-package)
+11. [Teleoperate the Robot](#11-teleoperate-the-robot)
 ---
 
 ## 1. Package Overview
