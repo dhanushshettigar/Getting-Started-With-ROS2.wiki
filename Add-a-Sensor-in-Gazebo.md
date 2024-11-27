@@ -145,4 +145,101 @@ To visualize the camera feed in ROS 2:
 ![Camera Sensor Gazebo 1](https://raw.githubusercontent.com/dhanushshettigar/Getting-Started-With-ROS2/refs/heads/master/media/teleop3.gif)
 
 To Control the robot add teleop:
+
 ![Camera Sensor Gazebo 2](https://raw.githubusercontent.com/dhanushshettigar/Getting-Started-With-ROS2/refs/heads/master/media/teleop4.gif)
+
+---
+
+## Add the Lidar Scan Link
+Edit your robot's SDF (model) file to include the following XML snippet:
+
+```xml
+        <link name='lidar'>
+            <pose>0.2 0 0.35 0 0 0</pose>
+            <inertial>
+                <mass>0.1</mass>
+                <inertia>
+                    <ixx>0.001</ixx>
+                    <ixy>0</ixy>
+                    <ixz>0</ixz>
+                    <iyy>0.001</iyy>
+                    <iyz>0</iyz>
+                    <izz>0.001</izz>
+                </inertia>
+            </inertial>
+            <visual name='visual_lidar'>
+                <geometry>
+                    <box>
+                        <size>0.2 0.2 0.1</size>
+                    </box>
+                </geometry>
+                <material>
+                    <ambient>0.9 0.2 0.2 1</ambient>
+                    <diffuse>0.9 0.2 0.2 1</diffuse>
+                    <specular>0.5 0.5 0.5 1</specular>
+                </material>
+            </visual>
+            <sensor name='gpu_lidar' type='gpu_lidar'>
+                <topic>lidar</topic>
+                <update_rate>10</update_rate>
+                <lidar>
+                    <scan>
+                        <horizontal>
+                            <samples>640</samples>
+                            <resolution>1</resolution>
+                            <min_angle>-1.396263</min_angle>
+                            <max_angle>1.396263</max_angle>
+                        </horizontal>
+                        <vertical>
+                            <samples>16</samples>
+                            <resolution>1</resolution>
+                            <min_angle>-0.261799</min_angle>
+                            <max_angle>0.261799</max_angle>
+                        </vertical>
+                    </scan>
+                    <range>
+                        <min>0.08</min>
+                        <max>10.0</max>
+                        <resolution>0.01</resolution>
+                    </range>
+                </lidar>
+                <alwaysOn>1</alwaysOn>
+                <visualize>true</visualize>
+            </sensor>
+            <collision name='collision_lidar'>
+                <geometry>
+                    <box>
+                        <size>0.2 0.2 0.1</size>
+                    </box>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name='lidar_joint' type='fixed'>
+            <parent>chassis</parent>
+            <child>lidar</child>
+        </joint>
+
+```
+
+## Add Lidar Scan Bridge Information in Launch File
+To stream the lidar data from Gazebo to ROS 2, add the following configuration to your launch file:
+
+```python
+   bridge = Node(
+       package='ros_gz_bridge',
+       executable='parameter_bridge',
+       arguments=[
+           '/model/vehicle/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist',
+           '/model/vehicle/odometry@nav_msgs/msg/Odometry@gz.msgs.Odometry',
+           '/camera@sensor_msgs/msg/Image@gz.msgs.Image',
+           '/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo',
+           'lidar@sensor_msgs/msg/LaserScan@gz.msgs.LaserScan',
+           '/lidar/points@sensor_msgs/msg/PointCloud2@gz.msgs.PointCloudPacked',
+       ],
+       parameters=[{
+           'qos_overrides./model/vehicle.subscriber.reliability': 'reliable',
+       }],
+       output='screen'
+   )
+```
